@@ -1,11 +1,10 @@
 const express = require('express');
-const cors = require('cors');
 
 const app = express();
-const port = process.env.PORT || 4000;
-
-app.use(cors());
+app.disable('x-powered-by');
 app.use(express.json());
+
+const port = process.env.PORT || 4000;
 
 const productos = [
   { id: 1, nombre: 'Servidor Cloud', precio: 150 },
@@ -20,6 +19,10 @@ app.get('/health', (req, res) => {
   res.json({ status: 'OK' });
 });
 
-app.listen(port, () => {
-  console.log(`Catalogo API corriendo en puerto ${port}`);
-});
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`Catalogo API corriendo en puerto ${port}`);
+  });
+}
+
+module.exports = app;
